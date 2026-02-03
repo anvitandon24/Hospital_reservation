@@ -1,0 +1,36 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI()
+
+# Allow frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.get("/doctors")
+def get_doctors():
+    return [
+        {
+            "id": 1,
+            "name": "Dr. Ananya Sharma",
+            "specialty": "Cardiologist",
+            "available": True
+        },
+        {
+            "id": 2,
+            "name": "Dr. Ravi Mehta",
+            "specialty": "Neurologist",
+            "available": False
+        },
+        {
+            "id": 3,
+            "name": "Dr. Priya Singh",
+            "specialty": "Dermatologist",
+            "available": True
+        }
+    ]
